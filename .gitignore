@@ -1,0 +1,9 @@
+node_modules/
+.shared/
+*.log
+*.tgz
+.env
+.scratch/
+# Machine-specific evidence links and previous local diagnostics
+/docs/verification.md
+/docs/verification-*.md
