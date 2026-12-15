@@ -13,7 +13,7 @@ import { createSpecTool, createPrereviewTool, createDispatchTool, createAuditDim
   resolveOptions, withCommandIdempotency } from '@dwguard/hmos-core';
 import { schema, parameters } from './schema.mjs';
 import { catalog, dashboard } from './board.mjs';
-import { selectWorkspace, checkShared, checkInputs } from './workspace.mjs';
+import { selectWorkspace, checkShared, checkInputs, directoryWorkspace } from './workspace.mjs';
 
 const { values } = parseArgs({ options: {
   workspace: { type: 'string' }, 'device-mode': { type: 'string' },
@@ -101,7 +101,7 @@ async function run({ name, arguments: args = {} }, signal) {
   if (args.commandId && Object.hasOwn(Object.prototype, args.commandId.trim())) return errorResult('无效 commandId');
   try {
     signal.throwIfAborted();
-    const root = await selectWorkspace(server, pinned);
+    const root = await selectWorkspace(server, pinned, import.meta.dwguardDirectory ? directoryWorkspace : undefined);
     await checkShared(root);
     if (name === board.name) return boardResult(await dashboard(root, options));
     await checkInputs(root, name, args);

@@ -112,4 +112,5 @@ npm test
 
 - `npm run pack:npm` 在 .scratch/npm 生成带命令行入口的独立 TGZ，根项目保留 private 标志。可用 `npm install -g <本地TGZ路径>` 安装，再用 `dwguard-gpt-hmos --help` 检查。生成本地包不会上传到注册表。
 - `node scripts/build.mjs --directory` 生成独立的 OpenAI 目录候选包，路径保存在 .scratch/directory/latest.txt。压缩时把该目录中的 plugin.json 和 mcp.json 放在 ZIP 根层。该版本按操作显式列出参数和副作用，保留共用的工作台和核心实现，不开放任意 UI 命令参数。
+- 仅在目录候选版中，如果客户端没有传入任何工作区，可以手动创建 UTF-8 文件 `~/.dwguard-hmos/workspace.txt`，写入一行可信工程的绝对路径。在 Windows 上，`~` 是当前用户的主目录。所有没有指定工程的会话共用此设置。刷新后先核对工程名，删除文件即可解除绑定。遇到多个根目录时会拒绝自动选择。
 - `node tests/directory.mjs` 检查工具目录、5 个正常场景、3 个拒绝场景和审计返工。添加 `--video` 可用 Playwright 录制演示。视频使用本地 MCP Apps 测试宿主与示例数据。正式发布仍需 [OpenAI 授权与审核](https://developers.openai.com/plugins/deploy/desktop-only)。

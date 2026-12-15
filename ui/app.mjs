@@ -114,6 +114,11 @@ function matrix() {
 }
 function overview() {
   if (state.phase === 'unbound') {
+    if (import.meta.dwguardDirectory) return group('box stack',el('h1','','连接鸿蒙工程'),
+      el('p','','请只打开一个可信的本地工程。若客户端未提供目录，可在用户主目录下创建 .dwguard-hmos 文件夹，新建 UTF-8 文件 workspace.txt，只写一行工程绝对路径。'),
+      el('code','','~/.dwguard-hmos/workspace.txt'),
+      el('p','','所有未指定工程的会话将共用此目录。修改后点击刷新，核对工程名。删除该文件可解除绑定。'),
+      button('浏览验收规则  ›',()=>go(2)));
     return group('box stack',el('h1','','连接鸿蒙工程'),el('p','',state.message),
       el('p','','客户端未提供工程目录时，可在插件源码根目录运行下方命令，用真实路径替换示例，再按终端提示安装本地版本。'),
       el('code','','node scripts/configure.mjs "F:/HarmonyOS/MyApp"'),button('浏览验收规则  ›',()=>go(2)));

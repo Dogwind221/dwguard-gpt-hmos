@@ -16,6 +16,8 @@ The local server returns requested results to the MCP client. The client may sen
 
 ## Retention and removal
 
+When an MCP client supplies no workspace, the directory build can read a user-created UTF-8 file at `~/.dwguard-hmos/workspace.txt` containing the absolute project path. Sessions without a supplied workspace share that selection. The file remains on the computer until you edit or delete it. Remove it to clear that fallback.
+
 Local task records, design data and evidence in the project's `.shared` directory persist until removed or replaced. There is no automatic expiry for that directory. Build tools can also keep outputs, temporary files, logs and caches outside it. Stop active jobs before removing data. Review files before deleting them, particularly if a DSH workflow uses the same directory. Uninstalling the plugin leaves project records in place. Remove copies in backups, source control and external services separately in accordance with those services’ controls.
 
 ## Support

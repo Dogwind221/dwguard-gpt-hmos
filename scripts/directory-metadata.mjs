@@ -23,7 +23,7 @@ export function metadata(p) {
     positive:cases.slice(0,5).map(([description,prompt,name,expected_behavior])=>({description,prompt,tools_triggered:'dwguard_'+name,expected_behavior})),
     negative:cases.slice(5).map(([title,prompt,,expected])=>({description:title+'. '+expected,prompt}))
   },demo_recording_url:repo+'/releases/download/v0.2.0/DwGuard-HMOS-walkthrough.mp4',commerce:false};
-  ext.publication={release_notes:'Initial desktop submission. Run the review cases in a single empty local project. No account or connected device is required for the cases.',
+  ext.publication={release_notes:'Initial desktop submission. Run the review cases in one empty local project. If the client supplies no MCP roots, put its absolute path in ~/.dwguard-hmos/workspace.txt as one UTF-8 line, refresh and verify the name. Remove the file after testing. No external account or device is needed.',
     translations:{'zh-CN':{subtitle:'鸿蒙工程预审与四维验收',description:'核对任务包和交付证据，按功能、审美、性能和无障碍四个维度审计本地鸿蒙工程。需要 Node.js 20 以上及一个可信工程。设备和构建操作需要本机 DevEco 环境。部分操作会更改文件、调用外部模型或操作设备。'}}};
   return p;
 }
