@@ -40,6 +40,16 @@ const prompts = {
   accepted: ['复核验收报告', '请复核当前验收报告与证据清单，说明剩余风险。等我明确确认后再调用 dwguard_confirm。'],
   confirmed: ['总结本轮', '请总结本轮验收经验并建议可沉淀的知识条目，暂不写入。']
 };
+if (import.meta.dwguardDirectory) {
+  prompts.code[1]='请用 dwguard_code_list 列出现有任务，暂不执行。';
+  prompts.device[1]='请用 dwguard_deveco_env 和 dwguard_deveco_device 核对工具链及目标设备。暂不采集屏幕。';
+  prompts.design[1]='请用 dwguard_design_stats 检查本地库，根据当前任务用 dwguard_design_search 检索。';
+  prompts.aesthetic[1]='请用 dwguard_aesthetic_profile_list 查看设计偏好。';
+  prompts.harness[1]='请用 dwguard_harness_queue 查看队列，暂不领取。';
+  prompts.calibration[1]='请用 dwguard_calibration_report 查看漏检数据。';
+  prompts['spec-invalid'][1]='请用 dwguard_spec_validate 检查任务包。';
+  prompts.accepted[1]='请复核证据和验收报告。等我明确认可后再用 dwguard_confirm_accept 确认。';
+}
 function ask(phase, compact=false) {
   const [title, text] = prompts[phase] ?? prompts.intake;
   const area = group('');

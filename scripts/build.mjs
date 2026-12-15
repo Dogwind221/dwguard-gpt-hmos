@@ -1,9 +1,23 @@
 import { build } from 'esbuild';
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, copyFile, mkdtemp } from 'node:fs/promises';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const plugin = 'plugins/dwguard-gpt-hmos';
+const directory = process.argv.includes('--directory');
+const source = 'plugins/dwguard-gpt-hmos';
+if (directory) await mkdir('.scratch/directory',{recursive:true});
+const plugin = directory ? await mkdtemp('.scratch/directory/package-') : source;
+if (directory) {
+  for (const path of ['assets/mark.svg','mcp.json']) {
+    await mkdir(dirname(join(plugin,path)),{recursive:true});
+    await copyFile(join(source,path),join(plugin,path));
+  }
+  await mkdir(join(plugin,'skills/dwguard-hmos'),{recursive:true});
+  await copyFile('directory/SKILL.md',join(plugin,'skills/dwguard-hmos/SKILL.md'));
+  const {metadata} = await import('./directory-metadata.mjs');
+  const manifest = metadata(JSON.parse(await readFile(source+'/plugin.json','utf8')));
+  await writeFile(plugin+'/plugin.json', JSON.stringify(manifest,null,2)+'\n');
+}
 await mkdir(plugin + '/dist', { recursive: true });
 await mkdir(plugin + '/knowledge', { recursive: true });
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
@@ -11,10 +25,12 @@ const manifest = JSON.parse(await readFile(plugin + '/plugin.json', 'utf8'));
 if (manifest.version !== pkg.version || manifest.name !== pkg.name) throw Error('Plugin metadata mismatch');
 const common = { bundle: true, minify: true, legalComments: 'eof', metafile: true, charset: 'utf8' };
 const server = await build({ ...common, entryPoints: ['src/server.mjs'], platform: 'node', format: 'esm',
+  define:{'import.meta.dwguardDirectory':String(directory)},
   target: 'node20', outfile: plugin + '/dist/server.mjs',
   banner: { js: "import {createRequire as __createRequire} from 'node:module';const require=__createRequire(import.meta.url);" }
 });
 const app = await build({ ...common, entryPoints: ['ui/app.mjs'], platform: 'browser', format: 'iife',
+  define:{'import.meta.dwguardDirectory':String(directory)},
   target: 'es2022', write: false });
 const css = await readFile('ui/style.css','utf8');
 const body = await readFile('ui/index.html','utf8');
@@ -42,3 +58,4 @@ const core = dirname(dirname(fileURLToPath(import.meta.resolve('@dwguard/hmos-co
 const coreLicense = await readFile(resolve(core, 'LICENSE'), 'utf8');
 await writeFile(plugin + '/THIRD-PARTY.txt', ['@dwguard/hmos-core\n' + coreLicense, ...[...licenses.values()].sort()].join('\n\n'));
 console.log('Desktop bundle ready · ' + pkg.version);
+if (directory) await writeFile('.scratch/directory/latest.txt', resolve(plugin));

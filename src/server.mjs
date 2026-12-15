@@ -81,8 +81,9 @@ for (const create of [createSpecTool, createPrereviewTool, createDispatchTool, c
   };
   tools.set(command.name, { forRoot, descriptor, validate: ajv.compile(inputSchema) });
 }
+const directory = import.meta.dwguardDirectory ? (await import('./operations.mjs')).operations(tools) : null;
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
-  tools: Array.from(tools.values(), t => t.descriptor)
+  tools: Array.from((directory ?? tools).values(), t => t.descriptor)
 }));
 
 function errorResult(text) {
@@ -121,6 +122,13 @@ async function run({ name, arguments: args = {} }, signal) {
 // A long status poll must not prevent the delivery it is waiting for.
 let writes = Promise.resolve();
 server.setRequestHandler(CallToolRequestSchema, async ({ params }, { signal }) => {
+  if (directory) {
+    const route = directory.get(params.name);
+    if (!route) return errorResult('Unknown operation.');
+    const args = params.arguments ?? {};
+    if (!route.validate(args)) return errorResult('Invalid arguments: ' + ajv.errorsText(route.validate.errors));
+    params = {name:route.base, arguments:{...args, ...route.fixed}};
+  }
   const a = params.arguments ?? {};
   if (params.name === board.name || (!a.commandId && (
     params.name === 'dwguard_rules' ||

@@ -4,6 +4,8 @@
 
 [下载 Windows 安装包](https://github.com/Dogwind221/dwguard-gpt-hmos/releases/download/v0.2.0/dwguard-gpt-hmos-0.2.0.zip) · [版本说明与校验文件](https://github.com/Dogwind221/dwguard-gpt-hmos/releases/tag/v0.2.0) · [共享核心源码](https://github.com/Dogwind221/dwguard-hmos-core) · [原 DSH 插件](https://github.com/Dogwind221/dwguard-dsh-hmos)
 
+[隐私说明](docs/privacy.md) · [使用条款](docs/terms.md) · [目录版演示录像](https://github.com/Dogwind221/dwguard-gpt-hmos/releases/download/v0.2.0/DwGuard-HMOS-walkthrough.mp4)
+
 ![本地样例工作台，所有数据来自自动化测试](docs/desktop.png)
 
 ## 在 Windows 安装
@@ -105,3 +107,9 @@ npm test
 - `npm test` 通过官方 SDK 启动真实 stdio 服务，覆盖嵌套参数校验、严格验收、重复提交、路径、回归与工作区选择。Windows 的目录链接测试需要允许创建临时 junction。
 - 设置 DWG_DSH_DIR 为已构建的 DSH 1.0.9 目录，执行 `node --test tests/interop.mjs`，检查两个方向交接及一致判定。
 - 可选 UI 测试用 `node tests/browser.mjs`，需要本地 Playwright 和 Chromium，可传 PLAYWRIGHT_PACKAGE 和 CHROMIUM_PATH。它通过 MCP AppBridge 在沙箱 iframe 中打开真实服务资源，验证宽窄屏、消息、筛选和刷新。
+
+### 其他分发包
+
+- `npm run pack:npm` 在 .scratch/npm 生成带命令行入口的独立 TGZ，根项目保留 private 标志。可用 `npm install -g <本地TGZ路径>` 安装，再用 `dwguard-gpt-hmos --help` 检查。生成本地包不会上传到注册表。
+- `node scripts/build.mjs --directory` 生成独立的 OpenAI 目录候选包，路径保存在 .scratch/directory/latest.txt。压缩时把该目录中的 plugin.json 和 mcp.json 放在 ZIP 根层。该版本按操作显式列出参数和副作用，保留共用的工作台和核心实现，不开放任意 UI 命令参数。
+- `node tests/directory.mjs` 检查工具目录、5 个正常场景、3 个拒绝场景和审计返工。添加 `--video` 可用 Playwright 录制演示。视频使用本地 MCP Apps 测试宿主与示例数据。正式发布仍需 [OpenAI 授权与审核](https://developers.openai.com/plugins/deploy/desktop-only)。

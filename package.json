@@ -14,6 +14,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "pack:npm": "npm run build && node scripts/pack-npm.mjs",
     "start": "node plugins/dwguard-gpt-hmos/dist/server.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
