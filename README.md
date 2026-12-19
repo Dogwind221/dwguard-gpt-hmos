@@ -51,6 +51,18 @@
 }
 ```
 
+## 从 npm 使用 MCP 服务
+
+支持 stdio 的客户端可以直接使用 [dwguard-gpt-hmos@0.2.0](https://www.npmjs.com/package/dwguard-gpt-hmos/v/0.2.0)。安装前可先运行以下命令查看参数。
+
+```sh
+npx -y dwguard-gpt-hmos@0.2.0 --help
+```
+
+在客户端的 MCP 配置中指定可信工程的绝对路径，参见 [npm 配置示例](docs/npm.md)。插件已内置核心，无需另装依赖。要使用 Codex 左上角「更多」中的工作台入口，请按上面的 Windows 插件安装步骤操作，避免重复注册。
+
+适配器开发者可单独使用 [dwguard-hmos-core@0.1.0](https://www.npmjs.com/package/dwguard-hmos-core/v/0.1.0)。该 npm 包对应 [DSH 仓库的 packages/core](https://github.com/Dogwind221/dwguard-dsh-hmos/tree/5f2284857fa335d4cee6e4ad7f0c1d2c6065597d/packages/core)。本插件 0.2.0 构建时使用下文列出的 GitHub Release 核心。两份核心的 Windows 命令启动、并发锁和任务包校验有差异，已通过任务包双向交接测试。
+
 ## 试用流程
 
 | 场景 | 工具 | 行为 |
